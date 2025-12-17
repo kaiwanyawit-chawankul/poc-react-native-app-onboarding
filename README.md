@@ -1,97 +1,100 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# React Native Spotlight Tour Demo
 
-# Getting Started
+This is a proof-of-concept React Native application demonstrating the [`react-native-spotlight-tour`](https://github.com/stackbuilders/react-native-spotlight-tour) library.
+
+## About react-native-spotlight-tour
+
+`react-native-spotlight-tour` is a library that provides interactive guided tours for React Native applications. It highlights UI elements and displays helpful information to guide users through app features, making it ideal for onboarding experiences and feature discovery.
+
+## Getting Started
 
 > **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
-## Step 1: Start Metro
+### Prerequisites
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- Node.js ≥ 20
+- React Native development environment
+- iOS (Xcode, CocoaPods) and/or Android (Android Studio, gradle)
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### Installation
+
+Install dependencies:
 
 ```sh
-# Using npm
+npm install
+```
+
+For iOS, install CocoaPods:
+
+```sh
+bundle install && bundle exec pod install
+```
+
+### Running the Demo
+
+**Start Metro (JavaScript bundler):**
+
+```sh
+npm start
+```
+
+**In another terminal, run on Android:**
+
+```sh
+npm run android
+```
+
+**Or run on iOS:**
+
+```sh
+npm run ios
+```
+
+## Project Structure
+
+- `App.tsx` - Main app component with React Navigation setup
+- `package.json` - Project dependencies including `react-native-spotlight-tour`
+- `android/` - Android native configuration
+- `ios/` - iOS native configuration
+
+## Features Demonstrated
+
+This demo showcases:
+- Integration with React Navigation (Bottom Tabs)
+- Spotlight tour setup for onboarding
+- Multiple spotlight highlights
+- Custom styling and positioning
+
+## Key Dependencies
+
+- **react-native-spotlight-tour** - Spotlight tour library
+- **@react-navigation/native** - Navigation framework
+- **@react-navigation/bottom-tabs** - Bottom tab navigation
+- **react-native-svg** - SVG support
+- **react-native-gesture-handler** - Gesture handling
+- **react-native-screens** - Native screen management
+
+## Scripts
+
+```sh
+# Start development server
 npm start
 
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+# Run on Android
 npm run android
 
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+# Run on iOS
 npm run ios
 
-# OR using Yarn
-yarn ios
+# Run tests
+npm test
+
+# Lint code
+npm lint
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Resources
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- [react-native-spotlight-tour GitHub](https://github.com/xcarpentier/react-native-spotlight-tour)
+- [React Native Documentation](https://reactnative.dev)
+- [React Navigation Documentation](https://reactnavigation.org)
