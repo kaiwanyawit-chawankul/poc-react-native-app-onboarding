@@ -6,17 +6,32 @@
  */
 
 import React from 'react';
-import { StatusBar, StyleSheet, useColorScheme, View, Text, TouchableOpacity, ScrollView, Image } from 'react-native';
+import {
+  StatusBar,
+  StyleSheet,
+  useColorScheme,
+  View,
+  Text,
+  TouchableOpacity,
+  ScrollView
+} from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import {
-  SafeAreaProvider,
-} from 'react-native-safe-area-context';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AttachStep, SpotlightTourProvider, TourBox, TourStep } from 'react-native-spotlight-tour';
 
 const Tab = createBottomTabNavigator();
 
 // Reusable Card Component
-function Card({ title, description, onPress }: { title: string; description: string; onPress?: () => void }) {
+function Card({
+  title,
+  description,
+  onPress,
+}: {
+  title: string;
+  description: string;
+  onPress?: () => void;
+}) {
   return (
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.7}>
       <Text style={styles.cardTitle}>{title}</Text>
@@ -45,18 +60,18 @@ function HomeScreen() {
         description="Explore your app with multiple tabs and components"
       />
 
-      <Card
-        title="Feature 1"
-        description="This is the first feature card"
-      />
+      <Card title="Feature 1" description="This is the first feature card" />
 
-      <Card
-        title="Feature 2"
-        description="This is the second feature card"
-      />
+      <Card title="Feature 2" description="This is the second feature card" />
 
-      <Button title="Learn More" onPress={() => console.log('Learn More pressed')} />
-      <Button title="Get Started" onPress={() => console.log('Get Started pressed')} />
+      <Button
+        title="Learn More"
+        onPress={() => console.log('Learn More pressed')}
+      />
+      <Button
+        title="Get Started"
+        onPress={() => console.log('Get Started pressed')}
+      />
 
       <View style={styles.spacer} />
     </ScrollView>
@@ -65,35 +80,133 @@ function HomeScreen() {
 
 // Profile Screen
 function ProfileScreen() {
+  const tourSteps: TourStep[] = [
+    {
+      render: props => (
+        <TourBox
+          title="Profile Avatar"
+          nextText="Next"
+          hideBack
+          {...props}
+        >
+          <Text>This is your profile avatar. Tap to change your profile picture.</Text>
+        </TourBox>
+      ),
+    },
+    {
+      render: props => (
+        <TourBox
+          title="Profile Info"
+          backText="Previous"
+          nextText="Next"
+          {...props}
+        >
+          <Text>Here you can see your full name and email address.</Text>
+        </TourBox>
+      ),
+    },
+    {
+      render: props => (
+        <TourBox
+          title="Bio"
+          backText="Previous"
+          nextText="Next"
+          {...props}
+        >
+          <Text>Your bio describes what you do. Keep it professional and concise!</Text>
+        </TourBox>
+      ),
+    },
+    {
+      render: props => (
+        <TourBox
+          title="Experience"
+          backText="Previous"
+          nextText="Next"
+          {...props}
+        >
+          <Text>Showcase your professional experience here.</Text>
+        </TourBox>
+      ),
+    },
+    {
+      render: props => (
+        <TourBox
+          title="Skills"
+          backText="Previous"
+          nextText="Next"
+          {...props}
+        >
+          <Text>List your key skills and expertise.</Text>
+        </TourBox>
+      ),
+    },
+    {
+      render: props => (
+        <TourBox
+          title="Edit Profile"
+          backText="Previous"
+          nextText="Finish"
+          {...props}
+        >
+          <Text>Tap this button to edit your profile information.</Text>
+        </TourBox>
+      ),
+    },
+  ];
+
   return (
-    <ScrollView style={styles.screenContainer}>
-      <Text style={styles.screenTitle}>Profile</Text>
+    <SpotlightTourProvider steps={tourSteps} overlayColor="gray" overlayOpacity={0.5}>
+      {({ start }) => (
+        <ScrollView style={styles.screenContainer}>
+          <View style={styles.tourHeaderContainer}>
+            <Text style={styles.screenTitle}>Profile</Text>
+            <TouchableOpacity style={styles.tourButton} onPress={start}>
+              <Text style={styles.tourButtonText}>?</Text>
+            </TouchableOpacity>
+          </View>
 
-      <View style={styles.profileHeader}>
-        <View style={styles.avatar} />
-        <Text style={styles.profileName}>John Doe</Text>
-        <Text style={styles.profileEmail}>john@example.com</Text>
-      </View>
+          <AttachStep index={0}>
+            <View style={styles.profileHeader}>
+              <View style={styles.avatar} />
+              <AttachStep index={1}>
+                <View>
+                  <Text style={styles.profileName}>John Doe</Text>
+                  <Text style={styles.profileEmail}>john@example.com</Text>
+                </View>
+              </AttachStep>
+            </View>
+          </AttachStep>
 
-      <Card
-        title="Bio"
-        description="Software developer passionate about React Native"
-      />
+          <AttachStep index={2}>
+            <Card
+              title="Bio"
+              description="Software developer passionate about React Native"
+            />
+          </AttachStep>
 
-      <Card
-        title="Experience"
-        description="5+ years in mobile app development"
-      />
+          <AttachStep index={3}>
+            <Card
+              title="Experience"
+              description="5+ years in mobile app development"
+            />
+          </AttachStep>
 
-      <Card
-        title="Skills"
-        description="React Native, TypeScript, React"
-      />
+          <AttachStep index={4}>
+            <Card title="Skills" description="React Native, TypeScript, React" />
+          </AttachStep>
 
-      <Button title="Edit Profile" onPress={() => console.log('Edit Profile pressed')} />
+          <AttachStep index={5}>
+            <Button
+              title="Edit Profile"
+              onPress={() => console.log('Edit Profile pressed')}
+            />
+          </AttachStep>
 
-      <View style={styles.spacer} />
-    </ScrollView>
+          <View style={styles.spacer} />
+        </ScrollView>
+      )}
+    </SpotlightTourProvider>
   );
 }
 
@@ -138,43 +251,43 @@ function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <NavigationContainer>
-        <Tab.Navigator
-          screenOptions={{
-            headerShown: true,
-            tabBarActiveTintColor: '#007AFF',
-            tabBarInactiveTintColor: '#8E8E93',
-          }}
-        >
-          <Tab.Screen
-            name="Home"
-            component={HomeScreen}
-            options={{
-              title: 'Home',
-              tabBarLabel: 'Home',
+      <SafeAreaProvider>
+        <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+        <NavigationContainer>
+          <Tab.Navigator
+            screenOptions={{
+              headerShown: true,
+              tabBarActiveTintColor: '#007AFF',
+              tabBarInactiveTintColor: '#8E8E93',
             }}
-          />
-          <Tab.Screen
-            name="Profile"
-            component={ProfileScreen}
-            options={{
-              title: 'Profile',
-              tabBarLabel: 'Profile',
-            }}
-          />
-          <Tab.Screen
-            name="Settings"
-            component={SettingsScreen}
-            options={{
-              title: 'Settings',
-              tabBarLabel: 'Settings',
-            }}
-          />
-        </Tab.Navigator>
-      </NavigationContainer>
-    </SafeAreaProvider>
+          >
+            <Tab.Screen
+              name="Home"
+              component={HomeScreen}
+              options={{
+                title: 'Home',
+                tabBarLabel: 'Home',
+              }}
+            />
+            <Tab.Screen
+              name="Profile"
+              component={ProfileScreen}
+              options={{
+                title: 'Profile',
+                tabBarLabel: 'Profile',
+              }}
+            />
+            <Tab.Screen
+              name="Settings"
+              component={SettingsScreen}
+              options={{
+                title: 'Settings',
+                tabBarLabel: 'Settings',
+              }}
+            />
+          </Tab.Navigator>
+        </NavigationContainer>
+      </SafeAreaProvider>
   );
 }
 
@@ -190,6 +303,25 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 20,
     color: '#000',
+  },
+  tourHeaderContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 20,
+  },
+  tourButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#007AFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  tourButtonText: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
   screenText: {
     fontSize: 16,
@@ -250,10 +382,12 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#000',
     marginBottom: 4,
+    textAlign: 'center',
   },
   profileEmail: {
     fontSize: 14,
     color: '#666',
+    textAlign: 'center',
   },
   spacer: {
     height: 20,
