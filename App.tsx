@@ -78,79 +78,102 @@ function HomeScreen() {
   );
 }
 
+// Helper component for tour steps
+function TourStepRenderer({
+  title,
+  content,
+  backText,
+  nextText,
+  hideBack,
+  props,
+}: {
+  title: string;
+  content: string;
+  backText?: string;
+  nextText?: string;
+  hideBack?: boolean;
+  props: any;
+}) {
+  return (
+    <TourBox
+      title={title}
+      backText={backText}
+      nextText={nextText}
+      hideBack={hideBack}
+      {...props}
+    >
+      <Text>{content}</Text>
+    </TourBox>
+  );
+}
+
 // Profile Screen
 function ProfileScreen() {
   const tourSteps: TourStep[] = [
     {
       render: props => (
-        <TourBox
+        <TourStepRenderer
           title="Profile Avatar"
+          content="This is your profile avatar. Tap to change your profile picture."
           nextText="Next"
           hideBack
-          {...props}
-        >
-          <Text>This is your profile avatar. Tap to change your profile picture.</Text>
-        </TourBox>
+          props={props}
+        />
       ),
     },
     {
       render: props => (
-        <TourBox
+        <TourStepRenderer
           title="Profile Info"
+          content="Here you can see your full name and email address."
           backText="Previous"
           nextText="Next"
-          {...props}
-        >
-          <Text>Here you can see your full name and email address.</Text>
-        </TourBox>
+          props={props}
+        />
       ),
     },
     {
       render: props => (
-        <TourBox
+        <TourStepRenderer
           title="Bio"
+          content="Your bio describes what you do. Keep it professional and concise!"
           backText="Previous"
           nextText="Next"
-          {...props}
-        >
-          <Text>Your bio describes what you do. Keep it professional and concise!</Text>
-        </TourBox>
+          props={props}
+        />
       ),
     },
     {
       render: props => (
-        <TourBox
+        <TourStepRenderer
           title="Experience"
+          content="Showcase your professional experience here."
           backText="Previous"
           nextText="Next"
-          {...props}
-        >
-          <Text>Showcase your professional experience here.</Text>
-        </TourBox>
+          props={props}
+        />
       ),
     },
     {
       render: props => (
-        <TourBox
+        <TourStepRenderer
           title="Skills"
+          content="List your key skills and expertise."
           backText="Previous"
           nextText="Next"
-          {...props}
-        >
-          <Text>List your key skills and expertise.</Text>
-        </TourBox>
+          props={props}
+        />
       ),
     },
     {
       render: props => (
-        <TourBox
+        <TourStepRenderer
           title="Edit Profile"
+          content="Tap this button to edit your profile information."
           backText="Previous"
           nextText="Finish"
-          {...props}
-        >
-          <Text>Tap this button to edit your profile information.</Text>
-        </TourBox>
+          props={props}
+        />
       ),
     },
   ];
